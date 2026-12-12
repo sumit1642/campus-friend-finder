@@ -84,7 +84,8 @@ function AddUserForm({ users, placing, onStartPlace, onCancelPlace, onAddRandom 
 	return (
 		<form
 			onSubmit={submit}
-			className="add-form">
+			className="add-form"
+			data-tour="add-form">
 			<h3>Add a person</h3>
 			<label>
 				Name
@@ -131,6 +132,7 @@ function AddUserForm({ users, placing, onStartPlace, onCancelPlace, onAddRandom 
 						type="button"
 						className="ghost"
 						onClick={onAddRandom}
+						data-tour="add-random"
 						title="A made-up person, linked to one or two others">
 						Add random person
 					</button>
@@ -425,7 +427,8 @@ export default function InteractiveSidebar({
 					<button
 						type="button"
 						className="ghost"
-						onClick={onLoadDemo}>
+						onClick={onLoadDemo}
+						data-tour="load-demo">
 						Load demo network
 					</button>
 					{confirmClear ?
@@ -451,7 +454,8 @@ export default function InteractiveSidebar({
 				{users.length > 0 && (
 					<div
 						className="chips"
-						aria-label="Everyone on the map">
+						aria-label="Everyone on the map"
+						data-tour="people-chips">
 						{users.map((u) => (
 							<button
 								type="button"
@@ -498,7 +502,7 @@ export default function InteractiveSidebar({
 				{users.length === 0 ?
 					<p className="empty">Add a few people, or load the demo network, to run an algorithm.</p>
 				:	<>
-						<label>
+						<label data-tour="viewpoint">
 							Find friends for
 							<select
 								value={sourceId ?? ""}
@@ -516,7 +520,8 @@ export default function InteractiveSidebar({
 						<div
 							className="seg"
 							role="group"
-							aria-label="Algorithm">
+							aria-label="Algorithm"
+							data-tour="algo-picker">
 							{ALGOS.map((a) => (
 								<button
 									type="button"
@@ -531,7 +536,7 @@ export default function InteractiveSidebar({
 						<p className="muted blurb">{meta.blurb}</p>
 
 						{algo === "score" ?
-							<label className="range">
+							<label className="range" data-tour="hops">
 								<span>Within {radiusM} m</span>
 								<input
 									type="range"
@@ -542,7 +547,7 @@ export default function InteractiveSidebar({
 									onChange={(e) => setRadiusM(Number(e.target.value))}
 								/>
 							</label>
-						:	<label className="range">
+						:	<label className="range" data-tour="hops">
 								<span>
 									Up to {maxHops} {maxHops === 1 ? "hop" : "hops"} away
 									{maxHops === 2 ? " (friends of friends)" : ""}
@@ -596,12 +601,13 @@ export default function InteractiveSidebar({
 							Draw every route (not just the top 3)
 						</label>
 
-						<div className="stepper">
+						<div className="stepper" data-tour="stepper">
 							<div className="row">
 								<button
 									type="button"
 									className="primary"
 									disabled={total < 2}
+									data-tour="play"
 									onClick={playing ? onPause : onPlay}>
 									{playing ? "Pause" : step >= total ? "Replay" : "Play"}
 								</button>
@@ -674,7 +680,7 @@ export default function InteractiveSidebar({
 			</section>
 
 			{users.length > 0 && (
-				<section className="block grow">
+				<section className="block grow" data-tour="results">
 					<h2>
 						Possible friends <span className="count">{results.length}</span>
 					</h2>
