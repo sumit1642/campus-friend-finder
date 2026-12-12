@@ -51,6 +51,24 @@ The interactive network is saved in the browser (localStorage) so a reload does 
 The algorithms are plain functions in `src/lib/graphAlgos.js` (no React), and
 `src/lib/interactiveSearch.js` wraps them for the UI.
 
+## Workflow tour
+
+Every time the page loads, a small dialog asks whether you want a quick tour (answer
+"No thanks", or press Esc, and nothing else happens). If you say yes, the tour walks through the whole workflow
+by spotlighting the real controls, and most steps are interactive: a step marked "Your turn" waits for you to
+do the thing (click the map, drag a slider, press Play) and moves on by itself, or you can press Skip.
+
+- Started from **Seeded campus**, it covers that view, then hands over to **Interactive** when you click the
+  mode switch. Started from Interactive, it covers only that mode.
+- The **?** button at the top right starts it again at any time.
+- It never loads the demo network over a network you already built. If people are saved in your browser, that
+  step is explanation only.
+- Switching modes during the tour is not remembered, so a refresh still opens the mode you chose yourself.
+
+The steps are plain data in `src/tour/tourSteps.js` (copy, what to point at, what counts as "done"); the overlay is
+`src/tour/TourGuide.jsx`. Steps point at `data-tour="..."` attributes on the components, so restyling the app does
+not break the tour.
+
 ## How a score is calculated (src/lib/recommender.js)
 
 | Factor | Formula |
