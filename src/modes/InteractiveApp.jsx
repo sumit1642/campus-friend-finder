@@ -247,6 +247,7 @@ export default function InteractiveApp() {
 						<button
 							type="button"
 							aria-pressed={tool === "select"}
+							data-tour="tool-select"
 							onClick={() => {
 								setTool("select");
 								setConnectFrom(null);
@@ -256,6 +257,7 @@ export default function InteractiveApp() {
 						<button
 							type="button"
 							aria-pressed={tool === "connect"}
+							data-tour="tool-connect"
 							onClick={() => {
 								setTool("connect");
 								setPlacing(null);
