@@ -102,7 +102,7 @@ export default function Sidebar({
 				<p className="muted">Students near you, ranked by distance, mutual friends and shared interests.</p>
 			</header>
 
-			<section className="block">
+			<section className="block" data-tour="seeded-you">
 				<h2>You</h2>
 				<div className="row">
 					<label>
@@ -167,7 +167,8 @@ export default function Sidebar({
 
 			<section className="block">
 				<h2>Search</h2>
-				<label className="range">
+				<label className="range"
+					data-tour="seeded-radius">
 					<span>Within {radiusM} m</span>
 					<input
 						type="range"
@@ -224,7 +225,7 @@ export default function Sidebar({
 				)}
 			</section>
 
-			<section className="block grow">
+			<section className="block grow" data-tour="seeded-suggestions">
 				<h2>
 					Suggested friends <span className="count">{recs.length}</span>
 				</h2>
