@@ -1,0 +1,214 @@
+/* ------------------------------------------------------------------ */
+/* Workflow tour. Sits above Leaflet (z-index up to 1100 in the app).   */
+/* ------------------------------------------------------------------ */
+
+/* The "?" button next to the mode switch */
+.tour-launch {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	border: 1px solid var(--line);
+	background: #fff;
+	color: var(--indigo);
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+.tour-launch:hover {
+	border-color: var(--indigo);
+}
+
+.tour-layer {
+	position: fixed;
+	inset: 0;
+	z-index: 2000;
+	pointer-events: none; /* only the dim panels and the card catch clicks */
+}
+
+/* Full-screen dim, for steps with no target and for the opening question */
+.tour-scrim {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.55);
+	pointer-events: auto;
+}
+
+/* Invisible panels around the spotlighted element: they stop stray clicks but
+   leave the element itself clickable. */
+.tour-block {
+	position: absolute;
+	pointer-events: auto;
+}
+
+/* The visible spotlight: a ring, with the dim drawn as a huge shadow around it */
+.tour-hole {
+	position: absolute;
+	border-radius: 10px;
+	box-shadow:
+		0 0 0 9999px rgba(15, 23, 42, 0.55),
+		0 0 0 2px var(--indigo);
+	pointer-events: none;
+}
+.tour-hole.is-live {
+	animation: tour-pulse 1.6s ease-in-out infinite;
+}
+@keyframes tour-pulse {
+	0%,
+	100% {
+		box-shadow:
+			0 0 0 9999px rgba(15, 23, 42, 0.55),
+			0 0 0 2px var(--indigo),
+			0 0 0 2px rgba(61, 59, 196, 0.45);
+	}
+	50% {
+		box-shadow:
+			0 0 0 9999px rgba(15, 23, 42, 0.55),
+			0 0 0 2px var(--indigo),
+			0 0 0 8px rgba(61, 59, 196, 0.2);
+	}
+}
+
+.tour-card {
+	position: absolute;
+	pointer-events: auto;
+	padding: 14px 16px 12px;
+	background: #fff;
+	color: var(--ink);
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	box-shadow: 0 10px 34px rgba(15, 23, 42, 0.32);
+	animation: tour-in 0.18s ease-out;
+}
+@keyframes tour-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+}
+.tour-card h2 {
+	margin: 0 0 6px;
+	font-size: 16px;
+	letter-spacing: -0.01em;
+}
+.tour-card p {
+	margin: 0 0 10px;
+	color: var(--muted);
+	font-size: 13.5px;
+}
+
+/* The opening question is centred rather than placed beside something */
+.tour-card--prompt {
+	left: 50%;
+	top: 50%;
+	width: min(360px, calc(100vw - 24px));
+	transform: translate(-50%, -50%);
+	animation: none;
+}
+.tour-card--prompt h2 {
+	font-size: 18px;
+}
+
+.tour-progress {
+	height: 3px;
+	margin: -14px -16px 10px;
+	border-radius: 12px 12px 0 0;
+	background: var(--bg);
+	overflow: hidden;
+}
+.tour-progress span {
+	display: block;
+	height: 100%;
+	background: var(--indigo);
+	transition: width 0.25s ease;
+}
+.tour-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 4px;
+	font-size: 12px;
+	color: var(--muted);
+}
+.tour-x {
+	border: 0;
+	background: none;
+	padding: 0 4px;
+	font-size: 20px;
+	line-height: 1;
+	color: var(--muted);
+}
+.tour-x:hover {
+	color: var(--ink);
+}
+
+.tour-card p.tour-hint {
+	margin: 0 0 10px;
+	padding: 7px 10px;
+	border-radius: 8px;
+	background: #eceafc;
+	color: var(--indigo);
+	font-size: 13px;
+}
+.tour-card p.tour-hint.is-done {
+	background: #dcf4ee;
+	color: #0b6b63;
+	font-weight: 600;
+}
+
+.tour-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.tour-spacer {
+	flex: 1;
+}
+.tour-btn {
+	border: 1px solid var(--line);
+	background: #fff;
+	border-radius: 8px;
+	padding: 7px 12px;
+	font-weight: 600;
+}
+.tour-btn:hover:not(:disabled) {
+	border-color: var(--indigo);
+}
+.tour-btn:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.tour-btn--primary {
+	background: var(--indigo);
+	border-color: var(--indigo);
+	color: #fff;
+}
+.tour-btn--primary:hover:not(:disabled) {
+	filter: brightness(1.1);
+}
+.tour-card--prompt .tour-actions {
+	justify-content: flex-end;
+	margin-top: 4px;
+}
+.tour-link {
+	border: 0;
+	background: none;
+	padding: 4px 0;
+	font-size: 12.5px;
+	color: var(--muted);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.tour-link:hover {
+	color: var(--ink);
+}
+
+/* Keep the card readable on a phone */
+@media (max-width: 700px) {
+	.tour-card h2 {
+		font-size: 15px;
+	}
+	.tour-card p {
+		font-size: 13px;
+	}
+}
