@@ -334,11 +334,16 @@ input[type="range"] {
 /* ------------------------------------------------------------------ */
 /* Mode switch (top right, above both modes)                           */
 /* ------------------------------------------------------------------ */
-.mode-switch {
+.top-right {
 	position: fixed;
 	top: 12px;
 	right: 12px;
 	z-index: 1100;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.mode-switch {
 	display: flex;
 	gap: 2px;
 	padding: 3px;
@@ -524,7 +529,7 @@ input[type="range"] {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px;
-	max-width: calc(100% - 230px);
+	max-width: calc(100% - 275px);
 }
 .map-toolbar .seg {
 	margin: 0;
